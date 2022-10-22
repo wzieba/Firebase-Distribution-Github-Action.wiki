@@ -27,7 +27,7 @@ E.g.
         file: app/build/outputs/apk/release/app-release-unsigned.apk
 ```
      
-# Guide 2 - with screenshots
+# Guide 2 - the same but with screenshots
 
 1. Open [Google Cloud Console](https://console.cloud.google.com/projectselector2/iam-admin/serviceaccounts)
 2. Select your project
