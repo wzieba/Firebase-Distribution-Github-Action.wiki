@@ -1,17 +1,17 @@
-Firebase CLI Tools announced depreciatiation of token authentication in favor of Service Account ([source](https://github.com/firebase/firebase-tools#general)).
+Firebase CLI Tools announced the depreciation of token authentication in favor of Service Account ([source](https://github.com/firebase/firebase-tools#general)).
 
-**This means that actions configured with `token` parameter will stop working.**
+**This means that actions configured with the `token` parameter will stop working as soon as a new major version of `firebase-tools` is released.**
 
-Those guides are prepared to make migration from `token` to Service Account as easy as possible. They both lead to the same but they differ with level of details. Choose what suits you best.
+Those guides are prepared to make migration from `token` to Service Account as easy as possible. They both lead to the same result but they differ in the level of detail. Choose what suits you best.
 
 ----
 
 # Guide 1 - TLDR;
 
-1. Follow instructions described in [the official documentation](https://firebase.google.com/docs/app-distribution/authenticate-service-account?platform=ios) until reaching point 3 (create and download private JSON key).
-2. Create a new Secret in Github (`Settings` > `Secrets` > `Actions`) with value of content of file generated in the previous point (in sample below, the name of this secret is `CREDENTIAL_FILE_CONTENT`).
+1. Follow the instructions described in [the official documentation](https://firebase.google.com/docs/app-distribution/authenticate-service-account?platform=ios) until reaching point 3 (create and download private JSON key).
+2. Create a new Secret in GitHub (`Settings` > `Secrets` > `Actions`) with the value of the content of the file generated in the previous point (in the sample below, the name of this secret is `CREDENTIAL_FILE_CONTENT`).
 3. Update configuration of Github Action:
-    1. remove `token` parameter
+    1. remove the `token` parameter
     2. add `serviceCredentialsFileContent` with value of secret created in point 2.
 
 E.g.
@@ -52,10 +52,10 @@ E.g.
 <img width="624" alt="Screenshot 2022-10-22 at 23 30 46" src="https://user-images.githubusercontent.com/5845095/197363274-6586c657-eb68-4409-a48d-210ae59de801.png">
 
 9. After that, the file should be downloaded to your disk. Open the file, and copy its content.
-10. Go to Github > your repository > `Settings` > `Secrets` > `Actions`
+10. Go to GitHub > your repository > `Settings` > `Secrets` > `Actions`
 11. Create a new secret. Name it e.g. `CREDENTIAL_FILE_CONTENT`. The value of the secret is the content from the file copied in point 9.
-12. Save the secret. **Important!** Remember about removing fetched file from your disk or store it in some secure place.
-13. Update configuration of your Github Actions. E.g.
+12. Save the secret. **Important!** Remember to remove the fetched file from your disk or store it in some secure place.
+13. Update the configuration of your GitHub Actions. E.g.
 
 E.g.
 
@@ -69,7 +69,3 @@ E.g.
         groups: testers
         file: app/build/outputs/apk/release/app-release-unsigned.apk
 ```
-
-
-
-
